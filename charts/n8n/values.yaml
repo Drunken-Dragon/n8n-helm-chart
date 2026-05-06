@@ -112,6 +112,8 @@ taskRunners:
   #   - name: N8N_RUNNERS_LAUNCHER_LOG_LEVEL
   #     value: debug
 
+  extraVolumeMounts: []
+
 # ----- Main replicas (when multi-main is disabled) -----
 replicaCount: 1
 

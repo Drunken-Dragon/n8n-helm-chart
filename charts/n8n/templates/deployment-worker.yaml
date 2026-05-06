@@ -163,12 +163,18 @@ spec:
           resources:
             {{- toYaml .Values.taskRunners.resources | nindent 12 }}
 
-          {{- if .Values.taskRunners.customConfig.enabled }}
+          # Merge custom config and extra volumes, or just use one of them
+          {{- if or .Values.taskRunners.customConfig.enabled .Values.taskRunners.extraVolumeMounts}}
           volumeMounts:
+            {{- if .Values.taskRunners.customConfig.enabled }}
             - name: task-runner-config
               mountPath: /etc/n8n-task-runners.json
               subPath: {{ .Values.taskRunners.customConfig.configMapKey }}
               readOnly: true
+            {{- end }}
+            {{- with .Values.taskRunners.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
 
